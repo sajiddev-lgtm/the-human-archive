@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sajiddev-lgtm.github.io/the-human-archive/sitemap.xml

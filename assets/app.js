@@ -1,0 +1,4 @@
+async function initSearch(){const el=document.getElementById('q');if(!el)return;const idx=await(await fetch('/the-human-archive/search-index.json')).json().catch(()=>[]);const box=document.getElementById('results');
+el.addEventListener('input',()=>{const q=el.value.toLowerCase().trim();if(!q){box.innerHTML='';return}
+box.innerHTML=idx.filter(a=>(a.title+' '+a.excerpt+' '+a.category).toLowerCase().includes(q)).map(a=>`<div class="card"><span class="tag">${a.category}</span><h3><a href="${a.url}">${a.title}</a></h3><p>${a.excerpt}</p></div>`).join('')||'<p>No results.</p>'})}
+document.addEventListener('DOMContentLoaded',initSearch);
